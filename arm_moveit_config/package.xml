@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arm_moveit_config</name>
+  <version>0.1.0</version>
+  <description>MoveIt 2 configuration for the arm robot</description>
+  <maintainer email="you@email.com">Your Name</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_ros_move_group</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

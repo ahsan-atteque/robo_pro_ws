@@ -1,0 +1,34 @@
+# arm_gazebo/config/ros2_controllers.yaml
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - joint_base
+      - joint_shoulder
+      - joint_elbow
+      - joint_wrist
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    interpolation_method: splines
+
+gripper_controller:
+  ros__parameters:
+    joints:
+       - joint_gripper_left
+       - joint_gripper_right
+    interface_name: position

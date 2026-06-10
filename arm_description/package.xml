@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arm_description</name>
+  <version>0.1.0</version>
+  <description>URDF, xacro and mesh files for the simulated arm</description>
+  <maintainer email="you@email.com">Your Name</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>xacro</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>joint_state_publisher</depend>
+
+  <!-- Tells colcon to install the urdf/ and meshes/ directories -->
+  <exec_depend>urdf</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,87 @@
+# arm_gazebo/config/arm_sim.rviz
+#
+# RViz2 display configuration for the arm simulation.
+# Loaded automatically by the sim_bringup.launch.py file.
+# Every "Display" block adds one panel to the RViz2 left sidebar.
+
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Selection
+    Name: Selection
+  - Class: rviz_common/Views
+    Name: Views
+
+Visualization Manager:
+  Class: ""
+  Displays:
+
+    # ── Global grid — flat reference plane ──────────────────────────
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Color: 160; 160; 164
+      Plane: XY
+
+    # ── Robot model — renders the URDF visuals ───────────────────────
+    # Shows the arm exactly as defined in arm.urdf.xacro
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+      # Alpha 1.0 = fully opaque
+      Alpha: 1.0
+
+    # ── TF frames — shows coordinate axes for every link ────────────
+    # Useful for debugging joint positions and camera orientation
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Marker Scale: 0.1
+      # Only show these frames to keep the view uncluttered
+      Frames:
+        All Enabled: false
+        base_link:
+          Value: true
+        end_effector_link:
+          Value: true
+        camera_link:
+          Value: true
+
+    # ── Camera image — live feed from the Gazebo camera ─────────────
+    # Appears as a picture-in-picture overlay in the 3D view
+    - Class: rviz_default_plugins/Image
+      Name: Camera Feed
+      Enabled: true
+      Topic:
+        Value: /camera/image_raw
+        Depth: 1
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+      Queue Size: 2
+
+    # ── Joint states — plots joint angles over time ──────────────────
+    # ── Global options ─────────────────────────────────────────────────
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: world          # all transforms resolved relative to world
+    Frame Rate: 30
+
+  # ── Camera view preset ─────────────────────────────────────────────
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Orbit view
+      # Positioned to look at the arm and workspace from the front-left
+      Distance: 1.2
+      Focal Point:
+        X: 0.15
+        Y: 0.0
+        Z: 0.4
+      Pitch: 0.4
+      Yaw: 2.4
